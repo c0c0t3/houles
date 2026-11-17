@@ -373,36 +373,39 @@
 {# ------------------------------------------------------------------ #}
 {# Modale : Changer de collection (charge un autre JSON de collection) #}
 {# ------------------------------------------------------------------ #}
+{# Images placeholder (flowbite) en attendant une vraie vignette par collection — à remplacer dès #}
+{# qu'une source existe (ex : collection.heroGridImages[0] une fois le JSON de chaque collection   #}
+{# connu côté Twig, ou un asset statique dédié par slug).                                          #}
+{% set collections = [
+    { slug: 'auro-concept-live', label: 'Auro Live', image: 'https://flowbite.s3.amazonaws.com/docs/gallery/square/image-4.jpg' },
+    { slug: 'auro-concept-live-colored', label: 'Auro Live Colored (test SVG)', image: 'https://flowbite.s3.amazonaws.com/docs/gallery/square/image-4.jpg' },
+    { slug: 'auro-concept', label: 'Auro Concept', image: 'https://flowbite.s3.amazonaws.com/docs/gallery/square/image-4.jpg' },
+    { slug: 'alium', label: 'Alium', image: 'https://flowbite.s3.amazonaws.com/docs/gallery/square/image-4.jpg' },
+    { slug: 'auro-concept-live', label: 'Auro Live', image: 'https://flowbite.s3.amazonaws.com/docs/gallery/square/image-4.jpg' },
+    { slug: 'auro-concept-live-colored', label: 'Auro Live Colored (test SVG)', image: 'https://flowbite.s3.amazonaws.com/docs/gallery/square/image-4.jpg' },
+    { slug: 'auro-concept', label: 'Auro Concept', image: 'https://flowbite.s3.amazonaws.com/docs/gallery/square/image-4.jpg' },
+    { slug: 'alium', label: 'Alium', image: 'https://flowbite.s3.amazonaws.com/docs/gallery/square/image-4.jpg' },
+    { slug: 'auro-concept-live', label: 'Auro Live', image: 'https://flowbite.s3.amazonaws.com/docs/gallery/square/image-4.jpg' },
+    { slug: 'auro-concept-live-colored', label: 'Auro Live Colored (test SVG)', image: 'https://flowbite.s3.amazonaws.com/docs/gallery/square/image-4.jpg' },
+    { slug: 'auro-concept', label: 'Auro Concept', image: 'https://flowbite.s3.amazonaws.com/docs/gallery/square/image-4.jpg' },
+    { slug: 'alium', label: 'Alium', image: 'https://flowbite.s3.amazonaws.com/docs/gallery/square/image-4.jpg' },
+] %}
 <template data-modal="collections" data-modal-title="Changer de collection">
   <div class="flex flex-col gap-3">
-    <button
-      type="button"
-      data-collection="auro-concept-live"
-      class="w-full text-left px-4 py-3 rounded ring-1 ring-purple/20 hover:ring-purple/60 transition"
-    >
-      Auro Live
-    </button>
-    <button
-      type="button"
-      data-collection="auro-concept-live-colored"
-      class="w-full text-left px-4 py-3 rounded ring-1 ring-purple/20 hover:ring-purple/60 transition"
-    >
-      Auro Live Colored (test SVG)
-    </button>
-    <button
-      type="button"
-      data-collection="auro-concept"
-      class="w-full text-left px-4 py-3 rounded ring-1 ring-purple/20 hover:ring-purple/60 transition"
-    >
-      Auro Concept
-    </button>
-    <button
-      type="button"
-      data-collection="alium"
-      class="w-full text-left px-4 py-3 rounded ring-1 ring-purple/20 hover:ring-purple/60 transition"
-    >
-      Alium
-    </button>
+    {% for collection in collections %}
+      {# aspect-square sur le bouton entier, aspect-video sur l'image (ne remplit donc pas toute #}
+      {# la hauteur) : le nom de la collection occupe l'espace restant en dessous. #}
+      {# .is-active (posée par collection-switcher.js sur la collection actuellement chargée) :
+         même convention que les boutons LengthField (voir length-field.js / length-preset). #}
+      <button
+        type="button"
+        data-collection="{{ collection.slug }}"
+        class="flex items-center gap-2 p-1 rounded ring-1 ring-purple/20 hover:ring-purple/60 transition overflow-hidden [&.is-active]:ring-2 [&.is-active]:ring-purple"
+      >
+        <img src="{{ collection.image }}" alt="" class=" w-16 aspect-[4/3] object-cover rounded" />
+        <span class="text-sm font-medium text-left">{{ collection.label }}</span>
+      </button>
+    {% endfor %}
   </div>
 </template>
 

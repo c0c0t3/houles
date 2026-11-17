@@ -13,6 +13,14 @@
  * @param {HTMLElement} contentEl - Conteneur cloné du template `data-modal="collections"`.
  */
 export function initCollectionSwitcher(contentEl) {
+  // Même dérivation qu'au démarrage du Configurator (voir mounted() dans configurator.js) :
+  // ?collection= prime sur data-option-collection, qui retombe lui-même sur 'auro-concept'.
+  const currentSlug =
+    new URLSearchParams(window.location.search).get('collection') ??
+    document.querySelector('[data-component="Syh"]')?.dataset.optionCollection ??
+    'auro-concept';
+  contentEl.querySelector(`[data-collection="${currentSlug}"]`)?.classList.add('is-active');
+
   contentEl.addEventListener('click', (event) => {
     const btn = event.target.closest('[data-collection]');
     if (!btn) return;
