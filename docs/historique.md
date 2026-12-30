@@ -6,7 +6,7 @@
 
 ---
 
-## 2026-11-05 — Système de tirage (nouvelle collection Alium)
+## 2026-11-05 — Système de tirage (nouvelle collection Alium -)
 
 Nouvelle collection de démonstration **Alium** (rail de tringlerie), avec un système de tirage
 optionnel (cordon) — première collection à utiliser ce mécanisme.
